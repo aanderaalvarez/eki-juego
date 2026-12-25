@@ -328,8 +328,8 @@ main .carta[aria-pressed=true]{background:#fff1cc!important;color:var(--ink);bor
 @media(max-width:345px){#armI button{padding-inline:7px;font-size:.88rem}.esce{grid-template-columns:104px minmax(0,1fr);padding-inline:10px}.esce>svg{width:104px}}
 
 /* diálogos, avisos y transición */
-dialog{font-family:var(--red);color:var(--ink);background:#f4fdfb;border:0;border-radius:24px;padding:20px;width:min(92vw,440px);max-height:86vh;overflow:auto;box-shadow:0 8px 0 #0b4055,0 20px 50px #0006}
-dialog::backdrop{background:#062c3dB3}
+dialog{font-family:var(--red);color:var(--ink);background:#f4fdfb;border:0;border-radius:24px;padding:20px;width:min(92vw,440px);max-height:86vh;max-height:86dvh;overflow:auto;box-shadow:0 8px 0 #0b4055,0 20px 50px #0006}
+dialog::backdrop{background:none}
 dialog h2{margin:0 0 8px;font-size:1.5rem;line-height:1.15}
 #dPor{font:1.0625rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#dPor p{margin:0 0 10px}#dPor .f{background:#d9f4f2;border-radius:12px;padding:8px}#dPor .m{white-space:normal}
 #dPor small{color:#3e6073;font-size:.88rem;display:block;margin-bottom:14px}
@@ -344,8 +344,12 @@ dialog h2{margin:0 0 8px;font-size:1.5rem;line-height:1.15}
 .conf{position:fixed;z-index:60;pointer-events:none;width:14px;height:14px}
 /* Práctica libre, teoría, auditor y créditos: mismo aspecto que el juego */
 :root{--cielo:#2b9fbd;--panel:#ffffff;--panel2:#ffffff;--borde:#9cc9d3;--texto:#12324a;--suave:#41647a;--estrella:#ffc531;--tinta:#12324a;--mia:#12324a;--premisa:#ffc531;--falta:#c43522;--nueva:#167a52}
-html,body{background:#121f56}body{min-height:100vh;font-family:var(--red)}
-#fondo{background:linear-gradient(#7fdfe0,#38b4cd 45%,#1583ab)}#fondo circle{display:none}
+html,body{background:#c76bb8}body{min-height:100vh;font-family:var(--red)}
+/* color base de las páginas: ocupa todo el documento, también lo que queda detrás de la barra de Safari */
+:root{--ba:#c76bb8;--bb:#121f56;--ea:#c76bb8;--eb:#121f56}body{position:relative;isolation:isolate;min-height:100lvh}
+#fondo{position:absolute;inset:0;height:100%;background:var(--ba)}#fondo *{display:none}
+/* velo de las ventanas: es de la página y no de la ventana, para que oscurezca también lo que se ve detrás de la barra de Safari */
+#velo{display:none;position:absolute;inset:0;z-index:70;pointer-events:none;background:#062c3db3}.velada #velo{display:block}
 header h1{font-size:1.35rem;font-weight:800;color:#fff;text-shadow:0 2px 0 var(--ink),0 0 6px var(--ink)}
 header button,main button{font-family:var(--red);font-weight:700;color:var(--ink);background:#fff;border:0;border-radius:16px;min-height:48px;box-shadow:0 4px 0 #0b4055,0 8px 14px #0633483d}
 header button:active,main button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #0b4055}
@@ -546,14 +550,14 @@ main .prop button:not(.fila){min-height:44px}
 @media(max-height:480px){.prim{gap:5px}.prim svg,#dJefe .prim svg{height:42px}#dJefe .prim+p{margin:6px 0 8px}#dJefe:has(.prim){width:min(92vw,620px);padding-block:12px}#dJefe:has(.prim) .oro{min-height:46px}}
 .prim,#dJefe .prim+p{font-size:min(1rem,4.500vw)}
 /* ===== De borde a borde: la escena se funde hasta el color que muestra el navegador ===== */
-#tinte{display:none;position:fixed;left:0;right:0;top:-6px;height:14px;z-index:45;pointer-events:none;background:#c76bb8}.ios #tinte{display:block}.ios .jg .hud{padding-top:max(9px,env(safe-area-inset-top))!important}
+#tinte,#tinteB{display:none;position:fixed;left:0;right:0;top:-6px;height:14px;z-index:90;pointer-events:none;background:#c76bb8}#tinteB{top:auto;bottom:-6px;height:10px;background:#121f56}.ios #tinte,.ios #tinteB:not([hidden]){display:block}.ios .jg .hud{padding-top:max(9px,env(safe-area-inset-top))!important}
 .jg{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 .movil .jg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(var(--ba) 8px,var(--ba9) 26px,var(--ba4) 46px,var(--ba0) 74px),linear-gradient(to top,var(--bb) 2px,var(--bb9) 24px,var(--bb4) 48px,var(--bb0) 82px)}
 @media(max-height:480px){.movil .jg::before{background:linear-gradient(var(--ba) 8px,var(--ba9) 18px,var(--ba4) 30px,var(--ba0) 46px),linear-gradient(to top,var(--bb) 2px,var(--bb9) 14px,var(--bb4) 28px,var(--bb0) 46px)}}
 .movil .jg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;z-index:2;pointer-events:none;background:linear-gradient(to top,var(--bb) 3px,var(--bb9) 9px,var(--bb4) 16px,var(--bb0))}#j-nivel>.mandos{z-index:3}.movil #barra{box-shadow:0 2px 5px #0005}
 .ios .jg{position:absolute;touch-action:none}
-#pieE{display:none}.ios #pieE:not([hidden]){display:block;position:absolute;left:0;right:0;top:calc(100vh - 1px);top:calc(100dvh - 1px);height:150px;background:var(--bb);pointer-events:none;touch-action:none}
-#pieE.mar{background:radial-gradient(closest-side,#fff5,#fff0) 14% 26px/54px 3px no-repeat,radial-gradient(closest-side,#fff4,#fff0) 63% 44px/70px 3px no-repeat,radial-gradient(closest-side,#fff3,#fff0) 86% 16px/40px 3px no-repeat,radial-gradient(closest-side,#fff3,#fff0) 36% 74px/60px 3px no-repeat,var(--bb)}
+#pieE{display:none}.ios #pieE:not([hidden]){display:block;position:absolute;left:0;right:0;top:calc(100vh - 1px);top:calc(100dvh - 1px);height:150px;z-index:90;background:var(--eb);pointer-events:none;touch-action:none}
+#pieE.mar{background:radial-gradient(closest-side,#fff5,#fff0) 14% 26px/54px 3px no-repeat,radial-gradient(closest-side,#fff4,#fff0) 63% 44px/70px 3px no-repeat,radial-gradient(closest-side,#fff3,#fff0) 86% 16px/40px 3px no-repeat,radial-gradient(closest-side,#fff3,#fff0) 36% 74px/60px 3px no-repeat,var(--eb)}
 @media(display-mode:standalone){.ios .jg{height:100vh}.ios #pieE:not([hidden]){top:calc(100vh - 1px)}}
 .ios.ios body.enV #j-nivel{bottom:auto;height:calc(100vh - var(--vh,138px));height:calc(100dvh - var(--vh,138px))}
 /* ===== Mapa: mundo por estrenar ===== */
@@ -563,6 +567,18 @@ main .prop button:not(.fila){min-height:44px}
 .eki.saluda .bd{animation:saludaE .42s ease-in-out infinite alternate}@keyframes saludaE{from{transform:rotate(-58deg)}to{transform:rotate(-98deg)}}.eki.saluda .cuelga{transform:rotate(92deg)}.eki.saluda .b0{display:none}.eki.saluda .b1{display:block}
 @media(min-aspect-ratio:21/20){#sMapa .placa text{font-size:14px}#sMapa .placa .sub{font-size:12.500px}}
 @media(prefers-reduced-motion:reduce){.eki.saluda .bd{transform:rotate(-82deg)}}
+/* con el juego en la pantalla de inicio, la hora va encima de la página y siempre en blanco: se le pone un fondo oscuro que se desvanece */
+header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+@media(display-mode:standalone){body::after{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);z-index:91;pointer-events:none;background:linear-gradient(#0b1238cc 72%,#0b123800)}}
+#visita::after{content:"";position:absolute;left:0;right:0;top:100%;height:150px;background:#0e1a44}
+.conDuo header,.conDuo main,.conDuo #barra{display:none}#duo .mit{padding-bottom:max(10px,env(safe-area-inset-bottom))}#duo .mit[data-j="1"]{padding-bottom:max(10px,env(safe-area-inset-top))}
+/* ===== Pantalla de duelos ===== */
+.onl{padding:14px 16px 8px!important}.onl h2{margin:0;font:800 1.7rem/1.15 var(--red);color:var(--ink)}.onl>p{margin:4px 0 2px!important;font-size:min(1rem,4.05vw)}main .onl .filaI{flex-wrap:nowrap}main .onl .filaI button{flex:none}main .onl .crea{width:100%;min-height:58px;font-size:1.2rem}main .onl .crea+.crea{margin-top:10px}.onl .ya{margin:16px 0 0!important;font-size:1rem;font-weight:700}
+.alb .onl .pri2{margin:14px 0 0!important;line-height:1.4}.onl .nomon{margin:0!important;font-size:.88rem;color:#41647a}.onl .pieO{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
+main .masI{background:none;padding:0;margin:0;max-width:none;flex:1 1 180px}main .masI summary{display:flex;align-items:center;min-height:44px;font-weight:700;color:#0c6b86;text-decoration:underline;text-underline-offset:3px;list-style:none}main .masI[open]{flex-basis:100%}.masI summary::-webkit-details-marker,.pleg summary::-webkit-details-marker{display:none}.masI p{margin:0 0 10px!important;font-size:.95rem;color:#41647a}
+main .pleg{max-width:none;margin:0 0 12px;padding:0 16px;background:#fff;border-radius:20px;color:var(--ink)}main .pleg summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;font-weight:800;font-size:1.08rem;line-height:1.25;list-style:none}.pleg summary::after{content:"";flex:none;margin:0 4px 0 auto;width:9px;height:9px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(-45deg);transition:transform .15s}.pleg[open] summary::after{transform:rotate(45deg)}main .pleg[open]{padding-bottom:16px}.pleg p{margin:0 0 12px!important}.pleg>.pri{width:100%}.pleg h3{margin:16px 0 4px;font:800 1rem/1.3 var(--red)}
+/* la sombra de las ventanas acaba antes del borde: si llegara, se cortaría en la barra de Safari */
+dialog{box-shadow:0 8px 24px #0006!important}#dRacha{box-shadow:0 2px 12px #0006!important}
 </style>
 </head>
 <body>
@@ -596,7 +612,7 @@ main .prop button:not(.fila){min-height:44px}
   <svg id="tab" viewBox="0 0 400 410" role="group" aria-label="Diagrama sagital"><g id="tF"></g><g id="tN"></g><g id="tM"></g><g id="tE"></g></svg>
   <div class="mandos" id="mandos"></div>
 </section>
-<div id="pieE" aria-hidden="true" hidden></div><div id="tinte" aria-hidden="true"></div>
+<div id="pieE" class="mar" aria-hidden="true"></div><div id="tinte" aria-hidden="true"></div><div id="tinteB" aria-hidden="true"></div><div id="velo" aria-hidden="true"></div>
 <nav id="barra" aria-label="Secciones"></nav>
 <div id="visita" role="region" aria-label="Visita guiada" hidden></div>
 <dialog id="dRacha" aria-label="Tu racha"></dialog>
@@ -2696,7 +2712,7 @@ const Cod=(()=>{
     const f=norma(x).match(/SALA:?\s*([A-Z0-9]{4})(?![A-Z0-9-])/),c=t.length===4?t:f?f[1]:null;
     if(!c)return {error:leeRes(x).sala?"Ese es un código de resultado. Para entrar hace falta el de la sala, de 4 caracteres.":!Racha.lee(x).error?"Ese es un código de amigo para la racha. El de sala tiene 4 caracteres.":/CREA/.test(t)?"Ese es un reto de «Crea y reta». El código de sala tiene 4 caracteres.":`El código de sala tiene 4 caracteres, y has escrito ${t.length}.`};
     if(!vale(c))return {error:"El código está mal escrito: nunca lleva 0, 1, I ni O. Revisa esos caracteres."};
-    if(cuarta(c,!vivo)===c[3])return {error:vivo?"Ese código es de un duelo por códigos. Escríbelo más abajo, en «Por códigos».":"Ese código es de una sala en directo. Escríbelo arriba, en «En directo»."};
+    if(cuarta(c,!vivo)===c[3])return {error:vivo?"Ese código es de un duelo por códigos. Escríbelo más abajo, en «Sin internet, con códigos».":"Ese código es de una sala online. Escríbelo arriba, en «Duelo online»."};
     if(cuarta(c,vivo)!==c[3])return {error:"El código está mal escrito: hay algún carácter cambiado. Compruébalo con tu amigo."};
     return {sala:c};
   }
@@ -2782,7 +2798,7 @@ const tiempoTx=t=>`${Math.floor(t/600)}:${String(Math.floor(t/10)%60).padStart(2
 const aciertos=r=>r.ok.reduce((s,v)=>s+(v?1:0),0),compite=(a,b)=>Math.sign(aciertos(a)-aciertos(b))||Math.sign(b.t-a.t);
 
 const Duelo=(()=>{
-  const LL="eki-duelo";let DU=[],guardaD=true,S=null,Q=null,est="",tok=0,reloj=null,t0=0,ent={x:"",e:""},com={x:"",e:""};
+  const LL="eki-duelo";let DU=[],guardaD=true,S=null,Q=null,est="",tok=0,reloj=null,t0=0,ent={x:"",e:""},com={x:"",e:""};const plg={duMov:false,duCod:false}; /* qué opciones están desplegadas */
   /* salas de este móvil: s código, ok respuestas, t décimas, fin, riv código del rival */
   function lee(){try{const g=JSON.parse(localStorage.getItem(LL)||"[]");DU=(Array.isArray(g)?g:[]).filter(r=>r&&typeof r.s==="string"&&Cod.leeSala(r.s).sala===r.s&&Array.isArray(r.ok)&&r.ok.length<=7).map(r=>({s:r.s,ok:r.ok.map(v=>v?1:0),t:Number.isInteger(r.t)&&r.t>=0?r.t:0,fin:r.ok.length===7,riv:typeof r.riv==="string"&&Cod.leeRes(r.riv).sala===r.s?r.riv:null}))}catch(e){}}
   const pon=()=>{try{localStorage.setItem(LL,JSON.stringify(DU))}catch(e){guardaD=false}},de=s=>DU.find(r=>r.s===s);
@@ -2794,10 +2810,12 @@ const Duelo=(()=>{
   /* ---- Entrada ---- */
   function inicio(){
     lee();const u=DU.slice(-4).reverse();
-    Y.innerHTML=`<div class="alb"><p class="demI">Preguntas rápidas: ¿cumple esa propiedad? No da monedas.</p>
-    ${Directo.tarjeta()}<section class="prop" id="duCod"><b>Por códigos</b><p>Dos móviles, sin internet. Siete preguntas, las mismas para los dos, y cada uno a su ritmo.</p><button class="pri" id="duC">Crear sala</button><p class="sub2">¿Tu amigo ya ha creado una?</p><div class="filaI"><input id="duI" class="corto" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de la sala" placeholder="Código" value="${ent.x.replace(/[&<>"]/g,"")}"><button class="pri" id="duE">Entrar</button></div>${errCod(ent.e)}${AVI}${guardaD?"":'<p class="sub2"><b>Este navegador no deja guardar:</b> si cierras, se pierde la partida.</p>'}</section>
-    <section class="prop"><b>En un móvil</b><p>Uno a cada lado, con la misma relación. Gana la ronda quien antes acierte; si fallas, el punto es del otro. Al mejor de 7.</p><button class="pri" id="duB">Jugar en este móvil</button></section>
-    ${u.length?`<section class="prop"><b>Últimas salas</b>${u.map(r=>{const v=r.riv&&r.fin?compite(r,Cod.leeRes(r.riv)):null;return `<button class="fila" data-s="${r.s}"><span><b>${r.s}</b><small>${!r.fin?`Sin terminar: ${r.ok.length} de 7`:`${aciertos(r)} de 7 en ${tiempoTx(r.t)}. ${v==null?"Falta el resultado del rival":v>0?"Ganaste":v<0?"Perdiste":"Empate"}`}</small></span>${ICO.sigue}</button>`}).join("")}</section>`:""}</div>`;
+    if(ent.e)plg.duCod=true;
+    Y.innerHTML=`<div class="alb">${Directo.tarjeta()}
+    <details class="pleg" id="duMov" ${plg.duMov?"open":""}><summary>En este mismo móvil</summary><p>Dos jugadores, uno a cada lado, con la misma relación. Gana la ronda quien antes acierte; si fallas, el punto es del otro. Al mejor de 7.</p><button class="pri" id="duB">Jugar en este móvil</button></details>
+    <details class="pleg" id="duCod" ${plg.duCod?"open":""}><summary>Sin internet, con códigos</summary><p>Dos móviles. Siete preguntas, las mismas para los dos, y cada uno a su ritmo.</p><button class="pri" id="duC">Crear sala</button><p class="sub2" style="margin:14px 0 0!important">¿Tu amigo ya ha creado una?</p><div class="filaI"><input id="duI" class="corto" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de la sala sin internet" placeholder="Código" value="${ent.x.replace(/[&<>"]/g,"")}"><button class="pri" id="duE">Entrar</button></div>${errCod(ent.e)}${AVI}${guardaD?"":'<p class="sub2"><b>Este navegador no deja guardar:</b> si cierras, se pierde la partida.</p>'}
+    ${u.length?`<h3>Últimas salas</h3>${u.map(r=>{const v=r.riv&&r.fin?compite(r,Cod.leeRes(r.riv)):null;return `<button class="fila" data-s="${r.s}"><span><b>${r.s}</b><small>${!r.fin?`Sin terminar: ${r.ok.length} de 7`:`${aciertos(r)} de 7 en ${tiempoTx(r.t)}. ${v==null?"Falta el resultado del rival":v>0?"Ganaste":v<0?"Perdiste":"Empate"}`}</small></span>${ICO.sigue}</button>`}).join("")}`:""}</details></div>`;
+    ["duMov","duCod"].forEach(k=>$(k).ontoggle=()=>plg[k]=$(k).open);
     Directo.activa();ent={x:"",e:""};$("duC").onclick=()=>{Son.toque();abre(nueva())};$("duB").onclick=()=>{Son.toque();Duo.abre()};
     const entra=()=>{const x=$("duI").value,r=Cod.leeSala(x);if(r.error){Son.mal();ent={x,e:r.error};inicio();return}Son.bien();abre(r.sala)};$("duE").onclick=entra;$("duI").onkeydown=e=>{if(e.key==="Enter")entra()};
     Y.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{Son.toque();abre(b.dataset.s)});
@@ -2853,15 +2871,15 @@ const Duelo=(()=>{
   }
   /* al salir a otra pantalla se para el reloj; la sala queda guardada */
   const sale=v=>{if(v!=="partida"){if(est==="juego"&&reloj&&S)pon();para();if(est==="juego")est=S?.fin?"fin":"sala"}};
-  return {inicio,pinta,sale,abre,borra(){DU=[];pon()}};
+  return {inicio,pinta,sale,abre,codigos(){plg.duCod=true;ir("duelo");$("duCod").scrollIntoView({block:"start"})},borra(){DU=[];pon()}};
 })();
 
 /* ===== DUELO EN UN MÓVIL ===== */
 const Duo=(()=>{
-  let D=null,tk=0,cola=[],R=null;
+  let D=null,tk=0,cola=[],R=null,yD=0;
   const otro=j=>1-j,looks=()=>{const l=aspecto();return [l,{pj:"aprendiz",color:l.pj==="aprendiz"?(l.color+1)%6:1,piel:2,pelo:3}]};
   const saca=()=>{if(!cola.length)cola=preguntasDe(32768+Math.floor(Math.random()*1e9));return cola.shift()};
-  function abre(){cierra();const d=document.createElement("div");d.id="duo";d.setAttribute("role","dialog");d.setAttribute("aria-label","Duelo en un móvil");d.innerHTML=`<div class="mit" data-j="1"></div><div class="medD"><button id="duoX">Salir</button><span id="duoR"></span></div><div class="mit" data-j="0"></div>`;document.body.append(d);document.documentElement.classList.add("conDuo");
+  function abre(){cierra();yD=scrollY;const d=document.createElement("div");d.id="duo";d.setAttribute("role","dialog");d.setAttribute("aria-label","Duelo en un móvil");d.innerHTML=`<div class="mit" data-j="1"></div><div class="medD"><button id="duoX">Salir</button><span id="duoR"></span></div><div class="mit" data-j="0"></div>`;document.body.append(d);document.documentElement.classList.add("conDuo");scrollTo(0,0);
     cola=[];D={d,pts:[0,0],r:0,est:"listos",listo:[false,false],looks:looks()};
     let seg=false;$("duoX").onclick=()=>{if(!seg){seg=true;$("duoX").textContent="¿Salir?";setTimeout(()=>{seg=false;if($("duoX"))$("duoX").textContent="Salir"},2500);return}Son.toque();cierra()};
     /* cada dedo se atiende al bajar y en su propia mitad: dos dedos a la vez son dos eventos distintos */
@@ -2870,7 +2888,7 @@ const Duo=(()=>{
     ["touchstart","touchmove","contextmenu"].forEach(t=>d.addEventListener(t,e=>{if(e.cancelable&&!e.target.closest("#duoX"))e.preventDefault()},{passive:false}));
     addEventListener("keydown",tecla);pinta()}
   function tecla(e){const k={a:[0,"si"],s:[0,"no"],k:[1,"si"],l:[1,"no"]}[e.key.toLowerCase()];if(!k||e.repeat||e.ctrlKey||e.metaKey)return;pulsa(k[0],D.est==="juego"?k[1]:"listo",e.timeStamp)}
-  function cierra(){tk++;R=null;removeEventListener("keydown",tecla);D?.d.remove();D=null;document.documentElement.classList.remove("conDuo")}
+  function cierra(){tk++;R=null;removeEventListener("keydown",tecla);const h=D;D?.d.remove();D=null;document.documentElement.classList.remove("conDuo");if(h)scrollTo(0,yD)}
   const cara=(j,g="reposo")=>`<svg class="quieta" viewBox="-60 -140 120 146" aria-hidden="true"><g class="eki ${g}">${eki(D.looks[j])}</g></svg>`,pts=j=>`<span class="ptsD" role="img" aria-label="${D.pts[j]} de 4 puntos">${[0,1,2,3].map(i=>`<i class="${i<D.pts[j]?"ya":""}"></i>`).join("")}</span>`;
   function pinta(){
     $("duoR").textContent=D.est==="fin"?"Final":D.r?`Ronda ${D.r}`:"Al mejor de 7";
@@ -3099,9 +3117,9 @@ const Directo=(()=>{
   const marcoV=(...h)=>{Z.replaceChildren(nodo("div","alb",Object.assign(nodo("div","avV"),{id:"viA",hidden:true}),...h));$("viA").setAttribute("role","status");pintaAviso()};
   function avisar(t){aviso=t;avT=ahora()+5000;pintaAviso()}
   function pintaAviso(){const a=$("viA");if(!a)return;const c=S&&!con?.ok,t=c?"Sin conexión. Volviendo a conectar…":aviso;a.hidden=!t;a.textContent=t;a.classList.toggle("mal",!!c);
-    if(c&&intento>3)a.append(boton("Duelo por códigos","",()=>ir("duelo")))}
+    if(c&&intento>3)a.append(boton("Duelo por códigos","",()=>Duelo.codigos()))}
   const estado=(a,b)=>marcoV(nodo("section","prop verD",nodo("h2","",a),nodo("p","",b),nodo("div","girar")));
-  const otros=()=>[boton("Volver a intentarlo","pri",()=>ir("duelo")),boton("Duelo por códigos, sin conexión","",()=>{ir("duelo");$("duCod")?.scrollIntoView({block:"start"})})];
+  const otros=()=>[boton("Volver a intentarlo","pri",()=>ir("duelo")),boton("Duelo por códigos, sin conexión","",()=>{Duelo.codigos()})];
   function falla(a,b){para();S=null;pant="falla";marcoV(nodo("section","prop verD",nodo("h2","",a),nodo("p","",b),...otros()))}
   /* vista previa: el navegador lo ha dicho, o los dos intentos se han cortado al instante sin llegar a salir */
   function sinRed(){
@@ -3119,7 +3137,7 @@ const Directo=(()=>{
   const segs=t=>`${Math.floor(t/10)},${t%10} s`,nomV=j=>j.id===yo.id?j.n+" (tú)":j.n;
   function pinta(){
     if(!on||!S)return;const k=[S.f==="abre"?"q":S.f,S.g,S.i,S.f==="sala"||S.f==="fin"||S.f==="rev"?soy():""].join("|"),nuevo=k!==pant;pant=k;
-    if(nuevo)$("titulo").textContent=S.f==="sala"?"Sala "+sala:"En directo";
+    if(nuevo)$("titulo").textContent=S.f==="sala"?"Sala "+sala:"Duelo online";
     if(S.f==="sala")return pSala();if(S.f==="cuenta"){if(nuevo)pCuenta();return}if(S.f==="q"||S.f==="abre"){if(nuevo)pPreg();return pCaras()}
     if(S.f==="rev"){const f=S.jug.map(j=>j.id+(j.a?1:0)+JSON.stringify(S.R[j.id]||0)).join();if(nuevo||f!==pinta.f){pRev(nuevo);pinta.f=f}return}
     if(S.f==="fin"){const f=S.jug.map(j=>j.id+(j.a?1:0)).join();if(nuevo||f!==pinta.f){pFin(nuevo);pinta.f=f}}
@@ -3174,7 +3192,7 @@ const Directo=(()=>{
   }
   /* ---- Tarjeta en la pantalla de duelos ---- */
   let ec={x:"",e:""};
-  function tarjeta(){const g=guardada();return `<section class="prop"><b>En directo</b><p>De 2 a 6 jugadores, cada uno en su móvil y todos a la vez. <b>Necesita internet.</b></p>${g?`<button class="pri" id="viV">Volver a la sala ${g.sala}</button>`:""}<button class="${g?"":"pri"}" id="viCr">Crear sala</button><p class="sub2">¿Ya hay una sala?</p><div class="filaI"><input id="viI" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de la sala en directo" placeholder="Código" value="${ec.x.replace(/[&<>"]/g,"")}"><button class="pri" id="viEn">Entrar</button></div>${errCod(ec.e)}<p class="sub2">Usa un servicio público de mensajes. Solo envía tu nombre en el juego, tu personaje y tus respuestas, pero cualquiera podría verlo: no pongas datos personales.</p></section>`}
+  function tarjeta(){const g=guardada();return `<section class="prop onl"><h2>Duelo online</h2><p>De 2 a 6 jugadores, cada uno en su móvil.</p>${g?`<button class="pri crea" id="viV">Volver a la sala ${g.sala}</button>`:""}<button class="${g?"":"pri "}crea" id="viCr">Crear sala</button><p class="ya">¿Ya hay una sala?</p><div class="filaI"><input id="viI" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de la sala online" placeholder="Código" value="${ec.x.replace(/[&<>"]/g,"")}"><button class="pri" id="viEn">Entrar</button></div>${errCod(ec.e)}<p class="sub2 pri2">Tu nombre y tus respuestas pasan por un servicio público: no pongas datos personales.</p><div class="pieO"><details class="masI"><summary>Más información</summary><p>Son 7 preguntas rápidas sobre si una relación cumple una propiedad, las mismas para todos y a la vez. Necesita internet.</p><p>El servicio público de mensajes no pide cuenta. Solo recibe tu nombre en el juego, tu personaje y tus respuestas, pero cualquiera podría verlo.</p></details><small class="nomon">No da monedas</small></div></section>`}
   /* abierto desde un enlace: el código ya viene en la dirección */
   function porEnlace(x){const r=Cod.leeSala(x,true),g=guardada();muestra(null);ir("duelo");if(r.error){Son.mal();ec={x,e:r.error};Duelo.inicio();return}ec={x:r.sala,e:""};Duelo.inicio();conNombre(()=>entra(r.sala,g?.sala===r.sala?g:null))}
   function activa(){ec={x:"",e:""};const g=guardada();$("viCr").onclick=()=>{Son.toque();conNombre(crea)};if($("viV"))$("viV").onclick=()=>{Son.toque();conNombre(()=>entra(g.sala,g))};
@@ -3393,22 +3411,34 @@ class Actor{
 }
 /* ===== Vistas ===== */
 const VJ=["portada","mapa","camino","nivel"];
-function muestra(v){ficha++;ETQ=null;VJ.forEach(k=>$("j-"+k).hidden=k!==v);document.querySelector("header").hidden=document.querySelector("main").hidden=!!v;$("fondo").style.display=v?"none":"";$("nota").hidden=true;$("pieE").hidden=!v;$("pieE").classList.toggle("mar",v==="portada");if(v)scrollTo(0,0);else borde("hoja");pintaTab(v)}
-/* ===== Bordes de la pantalla =====
-   Color de cada escena justo en el borde de arriba y en el de abajo, medido en sus dibujos: [arriba, abajo] y, si cambia, en horizontal.
-   Safari tiñe la zona de la hora y su barra con un color liso. Según la versión lo toma de «theme-color», de una franja fija pegada al borde
-   o del fondo de la página, así que se ponen los tres, y la escena se funde antes hasta ese mismo color. */
+function muestra(v){ficha++;ETQ=null;VJ.forEach(k=>$("j-"+k).hidden=k!==v);document.querySelector("header").hidden=document.querySelector("main").hidden=!!v;$("nota").hidden=true;escena=v;bordes();if(v)scrollTo(0,0);pintaTab(v)}
+/* ===== Bordes de la pantalla: una sola solución para todas =====
+   Safari tiñe la zona de la hora y su barra con un color liso, que según la versión toma de «theme-color», de una franja fija pegada al borde
+   o del fondo de la página. bordes() mira qué hay en pantalla y pone el mismo color en todos esos sitios. Se llama sola cada vez que algo se
+   muestra, se oculta o se abre, así que una pantalla nueva no tiene que hacer nada: si no está en la tabla, usa el color liso de las páginas.
+   Las escenas dibujadas tienen su color de arriba y de abajo, medido en su propio borde: [arriba, abajo] y, si cambia, en horizontal. */
 const BORDES={portada:["#c76bb8","#121f56","#eb84a2","#1d2259"],mapa:["#274b93","#2b5a9d","#131a6e","#2b7fb2"],
   camino1:["#c7cc98","#71bba9","#59cad3","#66c5b3"],camino2:["#2f4d99","#2151a8","#193b8f","#2c3d85"],camino3:["#93cecd","#e89255"],camino4:["#573161","#462a40"],camino5:["#6ac5f2","#30acc4"],camino6:["#2a1e58","#5c4a9a"],
-  nivel1:["#70b650","#7dc054"],nivel2:["#54436f","#4a3965","#414382","#443c72"],nivel3:["#fee3b1","#bc633f"],nivel4:["#a64f6b","#45283b"],nivel5:["#c6f5fe","#1f8bb1"],nivel6:["#7964bb","#302459"],reto:["#ffce8e","#6f447e"],hoja:["#7fdfe0","#1583ab"]};
-let bordeV="";
-function borde(k){
-  const c=BORDES[k],L=innerWidth/innerHeight>1.05&&c[2]?2:0,a=c[L],b=c[L+1],d=document.documentElement,v=(n,x)=>[["",""],["9","a8"],["4","4d"],["0","00"]].forEach(([i,t])=>d.style.setProperty(n+i,x+t));
-  if(bordeV===a+b)return;bordeV=a+b;v("--ba",a);v("--bb",b);d.style.backgroundColor=document.body.style.backgroundColor=b;document.querySelector('meta[name="theme-color"]').content=a;tinte();
+  nivel1:["#70b650","#7dc054"],nivel2:["#54436f","#4a3965","#414382","#443c72"],nivel3:["#fee3b1","#bc633f"],nivel4:["#a64f6b","#45283b"],nivel5:["#c6f5fe","#1f8bb1"],nivel6:["#7964bb","#302459"],reto:["#ffce8e","#6f447e"],
+  hoja:["#1583ab","#1583ab"],duo:["#e06a4a","#2a8fb8"],visita:["","#0e1a44"]};
+let escena="portada",bordeV="",sceV="";
+function borde(k){escena=k;bordes()}
+const VELO=[6,44,61,.702],velado=c=>"#"+[1,3,5].map((i,n)=>Math.round(parseInt(c.slice(i,i+2),16)*(1-VELO[3])+VELO[n]*VELO[3]).toString(16).padStart(2,"0")).join("");
+function bordes(){
+  const d=document.documentElement,duo=!!$("duo"),esc=VJ.some(v=>!$("j-"+v).hidden),L=innerWidth/innerHeight>1.05?2:0,de=k=>{const c=BORDES[k]||BORDES.hoja;return c[2]&&L?[c[2],c[3]]:c},ven=!!document.querySelector("dialog[open]");
+  let [a,b]=de(esc?escena:"hoja");
+  if(sceV!==a+b){sceV=a+b;const v=(n,x)=>[["",""],["9","a8"],["4","4d"],["0","00"]].forEach(([i,t])=>d.style.setProperty(n+i,x+t));v("--ba",a);v("--bb",b)} /* la escena se funde hasta estos colores */
+  if(duo)[a,b]=de("duo");if(!$("visita").hidden)b=BORDES.visita[1];if(ven){a=velado(a);b=velado(b)} /* con una ventana abierta, lo de detrás se oscurece entero */
+  const q=esc||duo,k=a+b+q+ven;if(bordeV===k)return;bordeV=k;
+  d.classList.toggle("velada",ven);$("pieE").hidden=$("tinteB").hidden=!q;$("pieE").classList.toggle("mar",esc&&escena==="portada"&&!duo);
+  d.style.setProperty("--ea",a);d.style.setProperty("--eb",b);d.style.backgroundColor=document.body.style.backgroundColor=a;document.querySelector('meta[name="theme-color"]').content=a;tinte();
 }
-/* una franja nueva cada vez: Safari se queda con el color de la que ya había mirado */
-function tinte(){const v=$("tinte"),n=v.cloneNode();n.style.backgroundColor=getComputedStyle(document.documentElement).getPropertyValue("--ba");v.replaceWith(n);
+/* franjas nuevas cada vez: Safari se queda con el color de las que ya había mirado */
+function tinte(){["tinte","tinteB"].forEach(i=>{const v=$(i),n=v.cloneNode();n.style.backgroundColor=document.documentElement.style.getPropertyValue(i==="tinte"?"--ea":"--eb");v.replaceWith(n)});
   if(ENIOS&&!document.querySelector("dialog[open]")&&scrollY<2){scrollTo(0,1);requestAnimationFrame(()=>{if(scrollY<2)scrollTo(0,0)})}}
+new MutationObserver(bordes).observe(document.body,{attributes:true,attributeFilter:["hidden","open"],subtree:true});
+new MutationObserver(bordes).observe(document.body,{childList:true});
+addEventListener("resize",bordes);
 const ENIOS=document.documentElement.classList.contains("ios");
 /* las escenas no se desplazan aunque la página siga un poco más abajo */
 if(ENIOS)addEventListener("scroll",()=>{if(scrollY>1&&VJ.some(k=>!$("j-"+k).hidden)&&!document.querySelector("dialog[open]"))scrollTo(0,0)});
