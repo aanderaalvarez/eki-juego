@@ -560,9 +560,9 @@ main .prop button:not(.fila){min-height:44px}
 .placa .empieza,.placa.abierta .empieza{fill:#ffc531;stroke:none}.placa .em,.placa.abierta .em{fill:var(--ink);font-weight:800}
 .luzI{transform-box:fill-box;transform-origin:center;opacity:.8;animation:lateI 1.500s ease-in-out infinite alternate}@keyframes lateI{from{opacity:.4;transform:scale(.93)}to{opacity:.95;transform:scale(1.030)}}
 .cand{transform-box:fill-box;transform-origin:50% 20%}.cand.mueve{animation:candM .5s ease-in-out}@keyframes candM{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-16deg)}40%,80%{transform:rotate(16deg)}}
-.eki.saluda .bd{animation:saludaE .42s ease-in-out infinite alternate}@keyframes saludaE{from{transform:rotate(-92deg)}to{transform:rotate(-126deg)}}.eki.saluda .cuelga{transform:rotate(92deg)}
+.eki.saluda .bd{animation:saludaE .42s ease-in-out infinite alternate}@keyframes saludaE{from{transform:rotate(-58deg)}to{transform:rotate(-98deg)}}.eki.saluda .cuelga{transform:rotate(92deg)}.eki.saluda .b0{display:none}.eki.saluda .b1{display:block}
 @media(min-aspect-ratio:21/20){#sMapa .placa text{font-size:14px}#sMapa .placa .sub{font-size:12.500px}}
-@media(prefers-reduced-motion:reduce){.eki.saluda .bd{transform:rotate(-106deg)}}
+@media(prefers-reduced-motion:reduce){.eki.saluda .bd{transform:rotate(-82deg)}}
 </style>
 </head>
 <body>
@@ -3385,7 +3385,7 @@ function anima(ms,f,tk){return new Promise(r=>{if(tk!==ficha)return r(false);if(
   (function q(t){if(tk!==ficha)return r(false);const k=Math.min(1,Math.max(0,(t-t0)/ms));f(k);k<1?requestAnimationFrame(q):r(true)})(t0)})}
 class Actor{
   constructor(g,k){this.g=g;this.k=k;this.x=this.y=0;this.s=1;this.dir=1;g.innerHTML=eki();this.gesto("reposo")}
-  gesto(c){if(c==="duda"&&this.dir<0){this.dir=1;this.pon(this.x,this.y)}this.g.setAttribute("class","eki "+c)}
+  gesto(c){if((c==="duda"||c==="saluda")&&this.dir<0){this.dir=1;this.pon(this.x,this.y)}this.g.setAttribute("class","eki "+c)}
   pon(x,y){if(Math.abs(x-this.x)>.4)this.dir=x<this.x?-1:1;this.x=x;this.y=y;this.g.setAttribute("transform",`translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${(this.k*this.dir).toFixed(3)},${this.k})`)}
   async salta(x,y,tk,ms=420){const a=this.x,b=this.y,h=26+Math.hypot(x-a,y-b)*.16;this.gesto("andar");const ok=await anima(ms,k=>this.pon(a+(x-a)*k,b+(y-b)*k-4*h*k*(1-k)),tk);if(ok)this.gesto("reposo");return ok}
   async sigue(d,desde,hasta,ms,tk){const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);const L=p.getTotalLength();this.gesto("andar");
@@ -3472,7 +3472,7 @@ function pintaMapa(estreno=0){estrenando=estreno;enReto=false;SIM=null;pintaBarr
   const cajas=[...s.querySelectorAll(".placa")].map(g=>{const i=+g.dataset.de,[x,y]=P[i],t=g.querySelector(".nom"),w=Math.max((t.getComputedTextLength()||MUNDOS[i].length*7.5)+20,mundoAbierto(i+1)?96:0),c=g.querySelector(".caja"),m=w*q/2+5,izq=!ancho&&i%2===0,der=!ancho&&i%2===1,X=Math.max(der?Math.min(W-m,Math.max(m,cx-lado+70*k+m)):m,Math.min(izq?Math.max(m,cx+lado-70*k-m):W-m,x)),Y=y+50*k;c.setAttribute("x",-w/2);c.setAttribute("width",w);g.setAttribute("transform",`translate(${X},${Y})`);return [X-w*q/2,Y-9*q,X+w*q/2,Y+(c.getAttribute("height")-9)*q]});
   /* los puntos del camino solo se dibujan donde no hay isla ni placa */
   const cam=document.createElementNS("http://www.w3.org/2000/svg","path");cam.setAttribute("d",curva(P.map(([x,y])=>[x,y+14])));let pt="";
-  for(let l=0,L=cam.getTotalLength(),pa=13*Math.max(1,q*.9);l<L;l+=pa){const {x,y}=cam.getPointAtLength(l),z=2.500*q;if(P.some(([a,b],j)=>Math.abs(x-a)<70*k+z&&y>b-ALTOI[j]*k-z&&y<b+54*k+z)||cajas.some(([a,b,c,d])=>x>a-z-3&&x<c+z+3&&y>b-z-3&&y<d+z+3))continue;pt+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${z}"/>`}
+  for(let l=0,L=cam.getTotalLength(),pa=11*Math.max(1,q*.9);l<L;l+=pa){const {x,y}=cam.getPointAtLength(l),z=2.500*q;if(P.some(([a,b],j)=>Math.abs(x-a)<80*k+z&&y>b-ALTOI[j]*k-z&&y<b+54*k+z)||cajas.some(([a,b,c,d])=>x>a-z-3&&x<c+z+3&&y>b-z-3&&y<d+z+3))continue;pt+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${z}"/>`}
   $("puntosM").innerHTML=pt;
   const e=new Actor($("ekiM"),.62*k),pie=w=>[P[w-1][0]+52*k,P[w-1][1]+10*k];let aqui=Prog.mundo;
   e.pon(...pie(aqui));e.dir=-1;e.pon(e.x,e.y);let ido=false;if(!estreno&&mundoNuevo(aqui))e.gesto("saluda");
